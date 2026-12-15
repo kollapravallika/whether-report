@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>City Weather – Humidity &amp; Wind Monitor</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="app">
+
+    <!-- ===== HEADER ===== -->
+    <header class="header">
+      <h1 class="logo">☁️ City Weather</h1>
+      <p class="tagline">Humidity &amp; Wind Monitor</p>
+    </header>
+
+    <!-- ===== SEARCH CARD ===== -->
+    <section class="card search-card">
+      <h2>Check City Weather</h2>
+      <p class="subtitle">Search any city to view its current humidity and wind speed.</p>
+
+      <div class="search-box">
+        <input
+          type="text"
+          id="cityInput"
+          placeholder="Enter city name..."
+          autocomplete="off"
+        />
+        <button id="searchBtn">Search</button>
+      </div>
+
+      <!-- Error message shows here -->
+      <p id="errorMsg" class="error-msg"></p>
+    </section>
+
+    <!-- ===== INITIAL STATE ===== -->
+    <section class="card state-card" id="initialState">
+      <div class="state-icon">🌍</div>
+      <h3>Search a City</h3>
+      <p>Enter a city name above to see its current humidity and wind speed.</p>
+    </section>
+
+    <!-- ===== LOADING STATE ===== -->
+    <section class="card state-card hidden" id="loadingState">
+      <div class="spinner"></div>
+      <h3>Fetching weather data...</h3>
+      <p>Please wait a moment.</p>
+    </section>
+
+    <!-- ===== RESULT CARD ===== -->
+    <section class="card result-card hidden" id="resultState">
+      <div class="location-block">
+        <h2 id="cityName">📍 City Name</h2>
+        <p id="cityMeta">Country • State</p>
+      </div>
+
+      <div class="metrics">
+        <div class="metric-card">
+          <div class="metric-icon">💧</div>
+          <p class="metric-label">Humidity</p>
+          <p class="metric-value" id="humidityValue">--%</p>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-icon">💨</div>
+          <p class="metric-label">Wind Speed</p>
+          <p class="metric-value" id="windValue">-- km/h</p>
+        </div>
+      </div>
+
+      <p class="updated-time" id="updatedTime">Last updated: --:--</p>
+    </section>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
